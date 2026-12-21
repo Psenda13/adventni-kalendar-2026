@@ -6,16 +6,18 @@ bezplatná úroveň Supabase.
 
 ## Jednorázové nastavení
 
-1. Založte bezplatný projekt na [Supabase](https://supabase.com/).
+1. Projekt je `kcjemgrhgbgjqxnuwuae` na [Supabase](https://supabase.com/).
 2. V SQL Editoru spusťte celý soubor [`supabase/setup.sql`](supabase/setup.sql).
-   Před spuštěním nahraďte `SPRAVCE@EMAIL.CZ` svou e-mailovou adresou správce.
-3. V Supabase otevřete **Project Settings → API** a vložte Project URL,
-   `anon`/publishable klíč a e-mail správce do [`supabase-config.js`](supabase-config.js).
-4. V **Authentication → URL Configuration** nastavte Site URL a přidejte
+   E-mail správce je již nastaven na `psenicka.lukas13@seznam.cz`.
+3. V Supabase otevřete **Project Settings → API** a vložte veřejný
+   `anon`/publishable klíč do [`supabase-config.js`](supabase-config.js).
+4. V **Authentication → URL Configuration** nastavte Site URL na
+   `https://psenda13.github.io/adventni-kalendar-2026/` a přidejte
    adresu GitHub Pages webu mezi Redirect URLs. Ponechte zapnuté potvrzení
    e-mailu.
-5. Nahrajte změny do tohoto repozitáře. GitHub Actions web automaticky nasadí
-   na `https://psenda13.github.io/adventni-kalendar-2026/`.
+5. V repozitáři otevřete **Settings → Pages**, vyberte **GitHub Actions** jako
+   zdroj publikování a spusťte workflow **Deploy static site to GitHub Pages**
+   (nebo proveďte změnu v `main`, která ho spustí automaticky).
 
 Návštěvníci se registrují e-mailem a heslem a potvrzují e-mail. Jen účet
 odpovídající adrese správce z SQL nastavení uvidí správu kalendáře. Změny

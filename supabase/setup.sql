@@ -1,5 +1,5 @@
 -- Run once in the Supabase SQL Editor.
--- Replace SPRAVCE@EMAIL.CZ with the calendar manager's sign-in email first.
+-- Calendar administrator: psenicka.lukas13@seznam.cz
 
 create table if not exists public.calendar_settings (
   id integer primary key check (id = 1),
@@ -51,7 +51,7 @@ language sql
 stable
 set search_path = ''
 as $$
-  select lower(coalesce(auth.jwt() ->> 'email', '')) = lower('SPRAVCE@EMAIL.CZ')
+  select lower(coalesce(auth.jwt() ->> 'email', '')) = lower('psenicka.lukas13@seznam.cz')
 $$;
 
 drop policy if exists "Signed-in users can read calendar settings" on public.calendar_settings;
