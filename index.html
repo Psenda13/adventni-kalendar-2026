@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101b2c">
+    <meta name="description" content="Osm zimních večerů, osm malých překvapení. Přidej se k vánočnímu kalendáři 2026.">
+    <title>Vánoční kalendář 2026</title>
+    <link rel="icon" href="./icon.svg" type="image/svg+xml">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <div class="page-glow page-glow-a" aria-hidden="true"></div>
+    <div class="page-glow page-glow-b" aria-hidden="true"></div>
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Vánoční kalendář – úvod">
+        <span class="brand-mark" aria-hidden="true">✳</span>
+        <span>zimní <strong>chvilka</strong></span>
+      </a>
+      <nav class="main-nav" aria-label="Hlavní navigace">
+        <a href="#kalendář">Kalendář</a>
+        <a href="#souteze">Kvízy a soutěže</a>
+        <a href="#obsah">Obsah</a>
+      </nav>
+      <div class="top-actions">
+        <button id="installButton" class="button button-quiet install-button" type="button">↓ <span>Nainstalovat aplikaci</span></button>
+        <span id="userEmail" class="user-email" hidden></span>
+        <button id="signOutButton" class="button button-quiet" type="button" hidden>Odhlásit</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="authGate" class="auth-gate">
+        <div class="auth-card">
+          <div class="auth-sparkle" aria-hidden="true">✦</div>
+          <p class="eyebrow">MALÉ RADOSTI, KAŽDÝ DEN</p>
+          <h1>Vstup do <em>zimní chvilky</em></h1>
+          <p class="auth-intro">Přihlas se nebo si vytvoř účet. Čekají tě překvapení, kvízy a společné soutěžení.</p>
+          <div class="auth-switch" role="tablist" aria-label="Přihlášení nebo registrace">
+            <button id="loginTab" class="auth-tab active" role="tab" aria-selected="true" type="button">Přihlášení</button>
+            <button id="signupTab" class="auth-tab" role="tab" aria-selected="false" type="button">Vytvořit účet</button>
+          </div>
+          <form id="authForm" class="auth-form">
+            <label for="authEmail">E-mail</label>
+            <input id="authEmail" name="email" type="email" autocomplete="email" placeholder="jmeno@email.cz" required>
+            <label for="authPassword">Heslo</label>
+            <input id="authPassword" name="password" type="password" autocomplete="current-password" minlength="8" placeholder="Alespoň 8 znaků" required>
+            <button id="authSubmit" class="button button-primary auth-submit" type="submit">Přihlásit se <span aria-hidden="true">→</span></button>
+          </form>
+          <p id="authMessage" class="notice" role="status" aria-live="polite"></p>
+          <p id="setupMessage" class="setup-message" hidden>Web ještě čeká na nastavení databáze. Správce, postup najdeš v souboru README tohoto repozitáře.</p>
+          <p class="auth-footnote">Účet je potřeba pro účast i ukládání výsledků. Tvé heslo nikdo z pořadatelů neuvidí.</p>
+        </div>
+        <div class="auth-decoration" aria-hidden="true"><span>❄</span><span>✦</span><span>✧</span></div>
+      </section>
+
+      <div id="appShell" hidden>
+        <section class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-line"></span> 24.—31. PROSINCE 2026</p>
+            <h1 id="pageTitle">Osm dní.<br><em>Osm překvapení.</em></h1>
+            <p id="pageSubtitle" class="hero-subtitle">Zpomal, otevři dnešní okénko a užij si malou zimní chvilku.</p>
+            <div class="hero-meta">
+              <span class="live-dot"></span>
+              <span id="openCount">Připravujeme slavnostní chvíle</span>
+              <span class="meta-divider">·</span>
+              <span id="scoreSummary">0 bodů</span>
+            </div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="art-orbit orbit-one"></div>
+            <div class="art-orbit orbit-two"></div>
+            <div class="art-sun">✳</div>
+            <div class="art-star star-one">✦</div>
+            <div class="art-star star-two">✧</div>
+            <div class="art-caption">a little<br><strong>magic</strong></div>
+          </div>
+        </section>
+
+        <section id="kalendář" class="calendar-section">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">TVŮJ PROSINEC</p>
+              <h2>Otevři si <em>chvilku</em></h2>
+            </div>
+            <button id="editButton" class="button button-outline" type="button" hidden><span aria-hidden="true">✎</span> Upravit kalendář</button>
+          </div>
+          <div id="calendarGrid" class="calendar-grid" aria-live="polite"></div>
+        </section>
+
+        <section id="souteze" class="challenge-section">
+          <div class="challenge-intro">
+            <p class="eyebrow">ZAPOJ SE DO HRY</p>
+            <h2>Kvízy &<br><em>malé výzvy</em></h2>
+            <p>Odpověz na otázku, splň dnešní úkol a sbírej body. Výsledky se ukládají k tvému účtu.</p>
+            <div class="score-card">
+              <span class="score-icon" aria-hidden="true">✦</span>
+              <div><strong id="scoreValue">0</strong><span>nasbíraných bodů</span></div>
+              <span class="score-caption">JEN TAK DÁL!</span>
+            </div>
+          </div>
+          <div class="challenge-list-wrap">
+            <div class="list-heading"><span>CO NA TEBE ČEKÁ</span><span id="challengeCount">0 AKTIVIT</span></div>
+            <div id="challengeList" class="challenge-list"></div>
+          </div>
+        </section>
+
+        <section id="obsah" class="content-strip">
+          <div class="content-icon" aria-hidden="true">↗</div>
+          <div><p class="eyebrow">JEŠTĚ NĚCO NAVÍC</p><h2>Objev, inspiruj se, <em>sdílej.</em></h2></div>
+          <p>V každém okénku se může schovávat fotka, video, užitečný odkaz nebo zpráva od pořadatelů.</p>
+        </section>
+        <footer class="footer"><span>Vyrobeno s <span class="heart">♥</span> pro krásnější prosinec.</span><span>2026 · Zimní chvilka</span></footer>
+      </div>
+    </main>
+
+    <dialog id="doorDialog" class="dialog door-dialog">
+      <button class="dialog-close" data-close="doorDialog" aria-label="Zavřít" type="button">×</button>
+      <div id="doorContent"></div>
+    </dialog>
+
+    <dialog id="editorDialog" class="dialog editor-dialog">
+      <div class="editor-heading">
+        <div><p class="eyebrow">SPRÁVA KALENDÁŘE</p><h2>Uprav si <em>svou chvilku</em></h2></div>
+        <button class="dialog-close" data-close="editorDialog" aria-label="Zavřít" type="button">×</button>
+      </div>
+      <p class="editor-note">Uložením se změny okamžitě zpřístupní všem přihlášeným návštěvníkům.</p>
+      <form id="settingsForm" class="editor-settings">
+        <label>Název<input name="title" maxlength="80" required></label>
+        <label>Podtitulek<input name="subtitle" maxlength="180"></label>
+        <label>Barva zvýraznění<input name="accent" type="color" value="#d59572"></label>
+        <label>Pozadí
+          <select name="background">
+            <option value="midnight">Půlnoční modř</option>
+            <option value="evergreen">Zimní les</option>
+            <option value="berry">Brusinková</option>
+          </select>
+        </label>
+        <button class="button button-primary" type="submit">Uložit vzhled</button>
+        <span id="settingsStatus" class="save-status" role="status"></span>
+      </form>
+      <div class="editor-list-heading"><h3>Kalendářní okénka</h3><button id="addEntryButton" class="button button-outline" type="button">＋ Přidat okénko</button></div>
+      <div class="editor-layout">
+        <div id="editorEntries" class="editor-entries"></div>
+        <form id="entryForm" class="entry-form">
+          <p id="entryPlaceholder" class="entry-placeholder">Vyber okénko nebo přidej nové.</p>
+          <div id="entryFields" hidden>
+            <div class="field-pair">
+              <label>Datum<input name="date" type="date" required></label>
+              <label>Text na okénku<input name="title" maxlength="60" required></label>
+            </div>
+            <label>Text / obsah<textarea name="body" rows="4" placeholder="Napiš milý vzkaz…"></textarea></label>
+            <div class="field-pair">
+              <label>Fotografie (URL)<input name="imageUrl" type="url" placeholder="https://…"></label>
+              <label>Video (YouTube URL)<input name="videoUrl" type="url" placeholder="https://youtu.be/…"></label>
+            </div>
+            <div class="field-pair">
+              <label>Odkaz<input name="linkUrl" type="url" placeholder="https://…"></label>
+              <label>Text odkazu<input name="linkLabel" maxlength="50" placeholder="Otevřít odkaz"></label>
+            </div>
+            <label>Překvapení<textarea name="surprise" rows="2" placeholder="Zpráva nebo malé překvapení"></textarea></label>
+            <label>Úkol<textarea name="task" rows="2" placeholder="Například: Pošli někomu milou zprávu."></textarea></label>
+            <div class="field-pair">
+              <label>Body za úkol<input name="taskPoints" type="number" min="0" max="100" value="5"></label>
+              <label>Otázka kvízu<input name="question" maxlength="200" placeholder="Zadej otázku"></label>
+            </div>
+            <label>Možnosti odpovědí (každou na nový řádek)<textarea name="options" rows="3" placeholder="Odpověď A&#10;Odpověď B&#10;Odpověď C"></textarea></label>
+            <div class="field-pair">
+              <label>Číslo správné odpovědi<input name="correctIndex" type="number" min="1" value="1"></label>
+              <label>Body za kvíz<input name="quizPoints" type="number" min="0" max="100" value="10"></label>
+            </div>
+            <div class="entry-actions"><button class="button button-primary" type="submit">Uložit okénko</button><button id="deleteEntryButton" class="button button-danger" type="button">Smazat</button><span id="entryStatus" class="save-status" role="status"></span></div>
+          </div>
+        </form>
+      </div>
+    </dialog>
+
+    <dialog id="installDialog" class="dialog install-dialog">
+      <button class="dialog-close" data-close="installDialog" aria-label="Zavřít" type="button">×</button>
+      <p class="eyebrow">VŽDY PO RUCE</p><h2>Nainstaluj si <em>aplikaci</em></h2>
+      <p id="installInstructions"></p>
+      <button class="button button-primary" data-close="installDialog" type="button">Rozumím</button>
+    </dialog>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

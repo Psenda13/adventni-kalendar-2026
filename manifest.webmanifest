@@ -1,0 +1,15 @@
+{
+  "id": "./",
+  "name": "Zimní chvilka · Vánoční kalendář",
+  "short_name": "Zimní chvilka",
+  "description": "Interaktivní vánoční kalendář 2026",
+  "lang": "cs",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#101b2c",
+  "theme_color": "#101b2c",
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
